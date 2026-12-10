@@ -1,54 +1,92 @@
+import { Link } from 'react-router-dom';
+
+import ProfileInformation from '../components/profile/ProfileInformation.jsx';
+import OrderHistory from '../components/orders/OrderHistory.jsx';
+
 import { useAuth } from '../hooks/useAuth.js';
 
 function ProfilePage() {
   const { user } = useAuth();
 
+  const initials = [
+    user.firstName.charAt(0),
+    user.lastName.charAt(0),
+  ].join('').toUpperCase();
+
   return (
     <section className="profile-page">
+
+      <nav
+        className="breadcrumb"
+        aria-label="Ruta de navegación"
+      >
+        <Link to="/">Inicio</Link>
+
+        <span aria-hidden="true">/</span>
+
+        <span aria-current="page">
+          Mi perfil
+        </span>
+      </nav>
+
       <div className="profile-container">
 
-        <h1>Mi perfil</h1>
+        <div className="profile-heading">
 
-        <p>
-          Bienvenido a tu cuenta, {user.firstName}.
-        </p>
+          <div
+            className="profile-avatar"
+            aria-hidden="true"
+          >
+            {user.avatar ? (
+              <img
+                src={user.avatar}
+                alt=""
+                className="profile-avatar-image"
+              />
+            ) : (
+              <span>{initials}</span>
+            )}
+          </div>
 
-        <section className="profile-personal-info">
-          <h2>Información personal</h2>
+          <div className="profile-heading-content">
 
-          <dl>
-            <dt>Nombres</dt>
-            <dd>{user.firstName}</dd>
+            <span className="profile-eyebrow">
+              Mi cuenta
+            </span>
 
-            <dt>Apellidos</dt>
-            <dd>{user.lastName}</dd>
+            <h1>Mi perfil</h1>
 
-            <dt>Correo electrónico</dt>
-            <dd>{user.email}</dd>
+            <p>
+              Hola, {user.firstName} {user.lastName}.
+              Consulta tu información y tus compras.
+            </p>
 
-            <dt>Teléfono</dt>
-            <dd>{user.phone}</dd>
+          </div>
 
-            <dt>Dirección</dt>
-            <dd>{user.address}</dd>
+        </div>
 
-            <dt>Ciudad</dt>
-            <dd>{user.city}</dd>
+        <ProfileInformation user={user} />
 
-            <dt>País</dt>
-            <dd>{user.country}</dd>
-          </dl>
-        </section>
+        <OrderHistory
+          key={user.id}
+          userId={user.id}
+        />
 
-        <section className="profile-orders">
-          <h2>Mis últimos pedidos</h2>
+        <div className="profile-navigation">
 
-          <p>
-            Aquí podrás consultar tu historial de compras.
-          </p>
-        </section>
+          <Link
+            to="/books"
+            className="book-back-button"
+          >
+            <span aria-hidden="true">←</span>
+
+            Continuar explorando el catálogo
+          </Link>
+
+        </div>
 
       </div>
+
     </section>
   );
 }

@@ -1,12 +1,146 @@
+:root {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+
+  /* Identidad visual */
+  --color-primary: #19365b;
+  --color-primary-dark: #112844;
+  --color-secondary: #365d84;
+  --color-accent: #b58b36;
+  --color-accent-light: #e7c982;
+
+  /* Fondos */
+  --color-background: #faf8f4;
+  --color-surface: #ffffff;
+  --color-surface-blue: #edf3f9;
+
+  /* Textos y bordes */
+  --color-text: #243447;
+  --color-text-muted: #64748b;
+  --color-border: #dce3eb;
+
+  /* Estados */
+  --color-success: #166534;
+  --color-success-bg: #e4f3e8;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-warning: #926516;
+  --color-warning-bg: #fff4db;
+
+  /* Tipografías */
+  --font-body: Inter, Arial, Helvetica, sans-serif;
+  --font-heading: Georgia, 'Times New Roman', serif;
+
+  /* Dimensiones */
+  --container-width: 1280px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(25, 54, 91, 0.06);
+  --shadow-md: 0 8px 24px rgba(25, 54, 91, 0.1);
+
+  color: var(--color-text);
+  background-color: var(--color-background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  min-width: 320px;
+  min-height: 100vh;
 }
 
 #root {
   min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  min-width: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--color-primary);
+  background-color: var(--color-accent-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

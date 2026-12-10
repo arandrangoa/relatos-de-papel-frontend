@@ -1,9 +1,17 @@
+import HeroSection from '../components/layout/HeroSection.jsx';
+import FeaturedBooks from '../components/books/FeaturedBooks.jsx';
+
 function LandingPage() {
   return (
-    <section className="landing-page">
-      <h1>Bienvenido a Relatos de Papel</h1>
-      <p>Tu próxima historia comienza aquí.</p>
-    </section>
+    <div className="landing-page">
+
+      <HeroSection />
+
+      <div id="libros-destacados">
+        <FeaturedBooks />
+      </div>
+
+    </div>
   );
 }
 

@@ -52,13 +52,13 @@ function Header() {
 
         <div className="header-actions">
 
-          <Link
-            to="/books"
-            className="header-cart"
-            aria-label={`Carrito: ${totalItems} unidades`}
-          >
-            Carrito ({totalItems})
-          </Link>
+        <Link
+          to="/books#carrito"
+          className="header-cart"
+          aria-label={`Carrito: ${totalItems} unidades`}
+        >
+          Carrito ({totalItems})
+        </Link>
 
           {isAuthenticated ? (
             <div className="header-user">
