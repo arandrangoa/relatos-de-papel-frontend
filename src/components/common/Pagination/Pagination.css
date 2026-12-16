@@ -1,0 +1,112 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--color-border);
+}
+
+.pagination-pages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.pagination-button:not(:disabled):hover {
+  background-color: var(--color-surface-blue);
+  border-color: var(--color-secondary);
+}
+
+.pagination-button.active,
+.pagination-button.active:hover {
+  color: #ffffff;
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.pagination-button:disabled {
+  background-color: #f1f3f5;
+  color: var(--color-text-muted);
+}
+
+.pagination-direction {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.pagination-direction > span[aria-hidden='true'] {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.pagination-ellipsis {
+  padding: 0 4px;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.pagination-mobile-summary {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .pagination {
+    gap: 12px;
+  }
+
+  .pagination-pages {
+    display: none;
+  }
+
+  .pagination-mobile-summary {
+    display: inline-block;
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 600px) {
+  .pagination {
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+
+  .pagination-direction {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pagination-direction-text {
+    display: none;
+  }
+
+  .pagination-direction {
+    min-width: 44px;
+  }
+}

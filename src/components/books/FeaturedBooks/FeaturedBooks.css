@@ -1,0 +1,51 @@
+.featured-books {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 64px 32px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.section-heading h2 {
+  margin-bottom: 10px;
+  font-size: 2.1rem;
+}
+
+.section-heading p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.view-all-books {
+  color: var(--color-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.view-all-books:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .featured-books {
+    padding: 40px 20px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.75rem;
+  }
+}

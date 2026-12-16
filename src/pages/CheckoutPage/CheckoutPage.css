@@ -1,0 +1,132 @@
+.checkout-heading {
+  margin-bottom: 32px;
+}
+
+.checkout-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--color-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.checkout-heading p {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  align-items: start;
+  gap: 28px;
+}
+
+.checkout-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 24px;
+}
+
+/* Tarjetas de datos del cliente y productos */
+.checkout-card {
+  padding: 28px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.checkout-card-heading {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.checkout-card-heading h2 {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+}
+
+.checkout-card-heading p {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* Carrito vacío */
+.checkout-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 64px 24px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.checkout-empty > svg {
+  color: var(--color-secondary);
+  opacity: 0.7;
+}
+
+.checkout-empty h2 {
+  font-size: 1.6rem;
+}
+
+.checkout-empty p {
+  max-width: 450px;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.checkout-empty .cart-checkout-button {
+  margin-top: 10px;
+}
+
+@media (max-width: 1100px) {
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+  }
+
+  .checkout-card,
+  .checkout-summary {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 900px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .checkout-heading {
+    margin-bottom: 24px;
+  }
+
+  .checkout-heading p {
+    font-size: 0.9rem;
+  }
+
+  .checkout-card,
+  .checkout-summary {
+    padding: 18px;
+  }
+
+  .checkout-card-heading h2,
+  .checkout-summary h2 {
+    font-size: 1.35rem;
+  }
+
+  .checkout-empty {
+    padding: 40px 20px;
+  }
+}

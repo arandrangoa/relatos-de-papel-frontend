@@ -12,11 +12,7 @@ function createOrderItems(orderId) {
     const bookIndex = ((orderId - 1) * 37 + index * 71) % books.length;
     const book = books[bookIndex];
 
-    return {
-      bookId: book.id,
-      quantity: 1 + ((orderId + index) % 3),
-      unitPrice: book.price,
-    };
+    return { bookId: book.id, quantity: 1 + ((orderId + index) % 3), unitPrice: book.price };
   });
 }
 

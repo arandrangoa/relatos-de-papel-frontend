@@ -1,0 +1,115 @@
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    120deg,
+    var(--color-primary-dark),
+    var(--color-primary),
+    var(--color-secondary)
+  );
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  min-height: 420px;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 730px;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--color-accent-light);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero-content h1 {
+  max-width: 680px;
+  margin-bottom: 24px;
+  color: #ffffff;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.hero-content p {
+  max-width: 600px;
+  margin-bottom: 32px;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hero-primary-button,
+.hero-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 25px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.hero-primary-button {
+  background-color: var(--color-accent-light);
+  color: var(--color-primary-dark);
+}
+
+.hero-primary-button:hover {
+  background-color: #f3dca5;
+}
+
+.hero-secondary-button {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.hero-secondary-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 1100px) {
+  .hero-container {
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-container {
+    min-height: 360px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

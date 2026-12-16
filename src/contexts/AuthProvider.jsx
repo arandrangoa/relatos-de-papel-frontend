@@ -26,9 +26,7 @@ function getStoredUser() {
       return null;
     }
 
-    const foundUser = users.find(
-      (user) => user.id === Number(storedUserId)
-    );
+    const foundUser = users.find((user) => user.id === Number(storedUserId));
 
     return foundUser ? getPublicUser(foundUser) : null;
   } catch {
@@ -42,10 +40,7 @@ function AuthProvider({ children }) {
   useEffect(() => {
     try {
       if (user) {
-        localStorage.setItem(
-          AUTH_STORAGE_KEY,
-          String(user.id)
-        );
+        localStorage.setItem(AUTH_STORAGE_KEY, String(user.id));
       } else {
         localStorage.removeItem(AUTH_STORAGE_KEY);
       }
@@ -58,9 +53,7 @@ function AuthProvider({ children }) {
     const normalizedEmail = email.trim().toLowerCase();
 
     const foundUser = users.find(
-      (user) =>
-        user.email.toLowerCase() === normalizedEmail &&
-        user.password === password
+      (user) => user.email.toLowerCase() === normalizedEmail && user.password === password
     );
 
     if (!foundUser) {
@@ -79,14 +72,7 @@ function AuthProvider({ children }) {
   const isAuthenticated = user !== null;
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        isAuthenticated,
-        login,
-        logout,
-      }}
-    >
+    <AuthContext.Provider value={{ user, isAuthenticated, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

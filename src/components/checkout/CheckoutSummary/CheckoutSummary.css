@@ -1,0 +1,125 @@
+.checkout-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.checkout-summary h2 {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1.5rem;
+}
+
+.checkout-summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.checkout-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.checkout-summary-row strong {
+  color: var(--color-primary);
+}
+
+.checkout-summary-total {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-primary);
+}
+
+.checkout-summary-total span {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.checkout-summary-total strong {
+  font-size: 2rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.checkout-payment-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-blue);
+  color: var(--color-primary);
+}
+
+.checkout-payment-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.checkout-payment-notice strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.85rem;
+}
+
+.checkout-payment-notice p {
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.checkout-confirm-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.checkout-confirm-button:not(:disabled):hover {
+  background-color: var(--color-primary-dark);
+}
+
+.checkout-back-link {
+  align-self: center;
+  color: var(--color-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.checkout-back-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .checkout-summary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .checkout-summary-total strong {
+    font-size: 1.8rem;
+  }
+}

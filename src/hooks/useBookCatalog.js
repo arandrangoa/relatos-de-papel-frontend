@@ -4,11 +4,7 @@ import { books } from '../mocks/books.js';
 const BOOKS_PER_PAGE = 12;
 
 function normalizeText(text) {
-  return text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 }
 
 export function useBookCatalog() {
@@ -22,20 +18,15 @@ export function useBookCatalog() {
       return books;
     }
 
-    return books.filter((book) =>
-      normalizeText(book.title).includes(normalizedSearch)
-    );
+    return books.filter((book) => normalizeText(book.title).includes(normalizedSearch));
   }, [searchTerm]);
 
   const totalBooks = filteredBooks.length;
 
-  const totalPages = Math.ceil(
-    totalBooks / BOOKS_PER_PAGE
-  );
+  const totalPages = Math.ceil(totalBooks / BOOKS_PER_PAGE);
 
   const paginatedBooks = useMemo(() => {
-    const startIndex =
-      (currentPage - 1) * BOOKS_PER_PAGE;
+    const startIndex = (currentPage - 1) * BOOKS_PER_PAGE;
 
     const endIndex = startIndex + BOOKS_PER_PAGE;
 
@@ -53,25 +44,17 @@ export function useBookCatalog() {
   }
 
   function goToPage(page) {
-    if (
-      Number.isInteger(page) &&
-      page >= 1 &&
-      page <= totalPages
-    ) {
+    if (Number.isInteger(page) && page >= 1 && page <= totalPages) {
       setCurrentPage(page);
     }
   }
 
   function nextPage() {
-    setCurrentPage((page) =>
-      page < totalPages ? page + 1 : page
-    );
+    setCurrentPage((page) => page < totalPages ? page + 1 : page);
   }
 
   function previousPage() {
-    setCurrentPage((page) =>
-      page > 1 ? page - 1 : page
-    );
+    setCurrentPage((page) => page > 1 ? page - 1 : page);
   }
 
   return {
