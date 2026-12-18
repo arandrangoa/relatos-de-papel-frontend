@@ -1,0 +1,50 @@
+.quantity-selector {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.quantity-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 1.3rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.quantity-button:not(:disabled):hover {
+  background-color: var(--color-surface-blue);
+}
+
+.quantity-button:focus-visible {
+  outline-offset: -3px;
+}
+
+.quantity-button:disabled {
+  background-color: #f4f5f7;
+}
+
+.quantity-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  height: 44px;
+  border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  color: var(--color-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

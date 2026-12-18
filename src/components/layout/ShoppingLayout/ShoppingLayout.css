@@ -1,0 +1,124 @@
+.shopping-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 28px;
+}
+
+.shopping-main {
+  min-width: 0;
+}
+
+/* Catálogo con carrito lateral */
+.shopping-layout .book-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.shopping-layout .book-card-image-link {
+  padding: 18px;
+}
+
+.shopping-layout .book-card-content {
+  padding: 16px;
+}
+
+/* Detalle con carrito lateral */
+.shopping-layout .book-details-main {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 24px;
+  padding: 26px;
+}
+
+.shopping-layout .book-details-cover-container {
+  padding: 22px;
+  min-height: 340px;
+}
+
+.shopping-layout .book-details-cover {
+  max-width: 240px;
+}
+
+.shopping-layout .book-details-title {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.shopping-layout .book-description-section,
+.shopping-layout .book-information-section {
+  margin-left: 26px;
+  margin-right: 26px;
+}
+
+.shopping-layout .book-information-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1200px) {
+  .shopping-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+  }
+
+  .shopping-layout .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shopping-layout .book-details-main {
+    grid-template-columns: 1fr;
+  }
+
+  .shopping-layout .book-details-cover-container {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .shopping-layout .pagination-pages {
+    display: none;
+  }
+
+  .shopping-layout .pagination-mobile-summary {
+    display: inline-block;
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 950px) {
+  .shopping-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .shopping-layout .book-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .shopping-layout .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .shopping-layout .book-card-content {
+    padding: 14px;
+  }
+
+  .shopping-layout .book-details-main {
+    padding: 18px;
+  }
+
+  .shopping-layout .book-description-section,
+  .shopping-layout .book-information-section {
+    margin-left: 18px;
+    margin-right: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .shopping-layout .book-grid,
+  .shopping-layout .book-information-grid {
+    grid-template-columns: 1fr;
+  }
+}

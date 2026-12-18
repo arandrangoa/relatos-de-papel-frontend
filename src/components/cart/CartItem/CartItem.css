@@ -1,0 +1,139 @@
+.cart-item {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) 28px;
+  align-items: start;
+  gap: 12px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item-image-link {
+  display: block;
+}
+
+.cart-item-image {
+  width: 54px;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cart-item-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 6px;
+}
+
+.cart-item-title {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.cart-item-title:hover {
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
+
+.cart-item-author {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.cart-item-unit-price {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.cart-item-quantity {
+  margin-top: 4px;
+}
+
+.cart-item-quantity .quantity-button {
+  width: 32px;
+  height: 34px;
+  font-size: 1.1rem;
+}
+
+.cart-item-quantity .quantity-value {
+  min-width: 34px;
+  height: 34px;
+  font-size: 0.8rem;
+}
+
+.cart-item-subtotal {
+  margin-top: 4px;
+  color: var(--color-primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cart-item-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.cart-item-remove:hover {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+@media (max-width: 950px) {
+  .cart-item {
+    grid-template-columns: 60px minmax(0, 1fr) 36px;
+    gap: 16px;
+  }
+
+  .cart-item-image {
+    width: 60px;
+  }
+
+  .cart-item-remove {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cart-item-quantity .quantity-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cart-item-quantity .quantity-value {
+    min-width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-item {
+    grid-template-columns: 54px minmax(0, 1fr) 36px;
+    gap: 12px;
+  }
+
+  .cart-item-image {
+    width: 54px;
+  }
+}

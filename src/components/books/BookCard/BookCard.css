@@ -1,0 +1,158 @@
+.book-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.book-card-image-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: #f0ede7;
+}
+
+.book-card-image {
+  width: 100%;
+  max-width: 185px;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.14);
+}
+
+.book-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.book-card-category {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--color-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.book-card-title {
+  margin-bottom: 8px;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.book-card-title a:hover {
+  color: var(--color-secondary);
+}
+
+.book-card-author {
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.book-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.book-card-rating span:first-child {
+  color: var(--color-accent);
+  font-size: 1.15rem;
+}
+
+.book-card-information {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  margin-bottom: 18px;
+}
+
+.book-card-price {
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.book-card-stock {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.book-card-stock.in-stock {
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+}
+
+.book-card-stock.out-of-stock {
+  color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+}
+
+.book-card-detail-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.book-card-detail-button:hover {
+  background-color: var(--color-primary-dark);
+}
+
+@media (max-width: 600px) {
+  .book-card-image-link {
+    padding: 15px;
+  }
+
+  .book-card-content {
+    padding: 14px;
+  }
+
+  .book-card-title {
+    font-size: 1rem;
+  }
+
+  .book-card-price {
+    font-size: 1.1rem;
+  }
+
+  .book-card-detail-button {
+    padding: 10px 6px;
+    font-size: 0.8rem;
+  }
+}

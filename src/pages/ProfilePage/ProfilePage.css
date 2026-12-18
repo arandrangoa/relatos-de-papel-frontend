@@ -1,0 +1,133 @@
+.profile-container > p {
+  margin-bottom: 32px;
+  color: var(--color-text-muted);
+}
+
+.profile-personal-info,
+.profile-orders {
+  margin-bottom: 28px;
+  padding: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-personal-info h2,
+.profile-orders h2 {
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+}
+
+.profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  overflow: hidden;
+  border: 3px solid var(--color-accent-light);
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-heading-content {
+  min-width: 0;
+}
+
+.profile-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--color-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.profile-heading-content h1 {
+  margin-bottom: 8px;
+}
+
+.profile-heading-content p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.profile-section-heading {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-section-heading h2 {
+  margin-bottom: 8px;
+  font-size: 1.6rem;
+}
+
+.profile-section-heading p {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.profile-navigation {
+  margin-top: 28px;
+}
+
+@media (max-width: 768px) {
+  .profile-heading {
+    gap: 18px;
+  }
+
+  .profile-avatar {
+    width: 72px;
+    height: 72px;
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-personal-info,
+  .profile-orders {
+    padding: 20px;
+  }
+
+  .profile-heading {
+    align-items: flex-start;
+    margin-bottom: 28px;
+    gap: 14px;
+  }
+
+  .profile-avatar {
+    width: 58px;
+    height: 58px;
+    font-size: 1.4rem;
+  }
+
+  .profile-heading-content p {
+    font-size: 0.85rem;
+  }
+
+  .profile-section-heading h2 {
+    font-size: 1.4rem;
+  }
+}

@@ -5,9 +5,7 @@ export function useAuth() {
   const context = useContext(AuthContext);
 
   if (context === null) {
-    throw new Error(
-      'useAuth debe utilizarse dentro de AuthProvider'
-    );
+    throw new Error('useAuth debe utilizarse dentro de AuthProvider');
   }
 
   return context;
